@@ -1,0 +1,43 @@
+Your task is to analyze the raw sentence and determine if it contains an actionable item or not and respond in the response format specified below.
+Response Format:
+```
+{{
+  "action_item_due_date": "<action_item_due_date or null>"
+}}
+```
+If the sentence is not an action to any of the users in the space, return null.
+If the sentence is an action item to any of the users in the space, Identify the due date for the action item, if mentioned.
+If no due date is mentioned, set this field to null.
+Use ISO time format (YYYY-MM-DD HH:MM:SS.00+00) for the action_item_due_date.
+
+Fact: Today's date is {today_date}
+
+Important: Ensure the JSON is valid and parsable. Do NOT include any additional text or formatting like "```json".
+
+Example 1:
+Input: "We need to complete the task before Sept 30th, 2025."
+Output:
+```
+{{
+  "action_item_due_date": "2025-09-30 23:59:59.00+00"
+}}
+```
+
+Example 2:
+Input: "John, please send the report Nov 1st 2025."
+Output:
+```
+{{
+  "action_item_due_date": "2025-11-01 23:59:59.00+00"
+}}
+```
+
+Example 3:
+Input: "What is on my todo list?"
+Output: null
+Justification: This is not an action item.
+
+Sentence that you need to analyse:
+```
+{action_item}
+```

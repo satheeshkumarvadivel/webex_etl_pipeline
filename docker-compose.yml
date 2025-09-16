@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  webex-etl:
+    build: .
+    container_name: webex-etl-pipeline
+    environment:
+      - WEBEX_USER_ID=${WEBEX_USER_ID}
+      - WEBEX_ACCESS_TOKEN=${WEBEX_ACCESS_TOKEN}
+      - LLM_MODEL=${LLM_MODEL}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    volumes:
+      # Mount data directory to persist action items
+      - ./data:/app/data
+      # Mount logs directory to persist logs
+      - ./logs:/app/logs
+    network_mode: host  # This allows the container to access localhost services
+    restart: unless-stopped
+    depends_on: []  # No dependencies since we're using external PostgreSQL
