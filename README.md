@@ -120,7 +120,7 @@ The application connects to a local PostgreSQL database:
 - **Host**: localhost
 - **Port**: 50074
 - **Database**: webex_agent
-- **User**: postgres
-- **Password**: terminus
+- **User**: <username>
+- **Password**: <password>
 
 Make sure your PostgreSQL instance is running and accessible before starting the application.
